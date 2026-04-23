@@ -1,17 +1,33 @@
-# API de teste com NestJS + Bun
+# API de teste com NestJS + Bun + Prisma
 
-Projeto simples para cadastrar e validar login com `email` e `password`.
-
-Os dados ficam salvos no arquivo `storage/users.json`.
+Projeto simples para cadastrar e validar login com `email` e `password`, agora salvando no Postgres com Prisma.
 
 ## Rodando com Bun
 
 ```bash
 bun install
+```
+
+Se voce tiver Docker Desktop instalado:
+
+```bash
+copy .env.example .env
+bun run db:start
+bun run prisma:push
 bun run start:dev
 ```
 
 A API sobe em `http://localhost:3000`.
+
+## Banco de dados
+
+O Prisma usa a conexao definida em `.env`:
+
+```env
+DATABASE_URL="postgresql://postgres:postgres@localhost:5432/nest_auth_test?schema=public"
+```
+
+O schema fica em `prisma/schema.prisma`.
 
 ## Rotas
 
@@ -26,19 +42,6 @@ Body:
 }
 ```
 
-Resposta esperada:
-
-```json
-{
-  "success": true,
-  "message": "Usuario cadastrado com sucesso",
-  "user": {
-    "email": "teste@email.com",
-    "createdAt": "2026-04-21T00:00:00.000Z"
-  }
-}
-```
-
 ### `POST /auth/login`
 
 Body:
@@ -50,19 +53,6 @@ Body:
 }
 ```
 
-Resposta esperada:
-
-```json
-{
-  "success": true,
-  "message": "Login realizado com sucesso",
-  "user": {
-    "email": "teste@email.com",
-    "createdAt": "2026-04-21T00:00:00.000Z"
-  }
-}
-```
-
 ## Testando no Insomnia
 
 1. Crie uma request `POST` para `http://localhost:3000/auth/register`.
@@ -70,9 +60,14 @@ Resposta esperada:
 3. Depois crie outra request `POST` para `http://localhost:3000/auth/login`.
 4. Envie o mesmo body para validar o login.
 
-## Testes
+## Scripts uteis
 
 ```bash
+bun run prisma:generate
+bun run prisma:push
+bun run prisma:migrate
+bun run db:start
+bun run db:stop
 bun run test
 bun run test:e2e
 ```

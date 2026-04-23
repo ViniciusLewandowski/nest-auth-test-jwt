@@ -1,0 +1,29 @@
+# Define os servicos que o Docker Compose pode subir.
+services:
+  # Nome do servico PostgreSQL dentro do docker-compose.
+  postgres:
+    # Imagem Docker do Postgres; aqui usa a versao 16 com Alpine, que e mais leve.
+    image: postgres:16-alpine
+    # Nome fixo do container para facilitar identificar no Docker Desktop.
+    container_name: nest-auth-postgres
+    # Variaveis de ambiente usadas pelo container para criar banco, usuario e senha.
+    environment:
+      # Nome do banco que seria criado automaticamente pelo container.
+      POSTGRES_DB: nest_auth_test
+      # Usuario padrao do banco dentro do container.
+      POSTGRES_USER: postgres
+      # Senha padrao do usuario postgres dentro do container.
+      POSTGRES_PASSWORD: postgres
+    # Mapeia a porta 5432 do container para a porta 5432 do Windows.
+    ports:
+      # Permite acessar o Postgres em localhost:5432.
+      - "5432:5432"
+    # Define armazenamento persistente para nao perder dados ao recriar o container.
+    volumes:
+      # Liga o volume postgres_data ao diretorio interno de dados do Postgres.
+      - postgres_data:/var/lib/postgresql/data
+
+# Declara os volumes gerenciados pelo Docker Compose.
+volumes:
+  # Volume usado pelo servico postgres para persistir dados.
+  postgres_data:

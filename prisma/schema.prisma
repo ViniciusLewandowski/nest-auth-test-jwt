@@ -1,0 +1,27 @@
+// Define o gerador do Prisma Client; ele cria o pacote usado em src/prisma/prisma.service.ts.
+generator client {
+  // Usa o client JavaScript/TypeScript padrao do Prisma.
+  provider = "prisma-client-js"
+}
+
+// Define a fonte de dados do Prisma; aqui fica o banco que a API usa.
+datasource db {
+  // Informa que o banco e PostgreSQL; referencia o Postgres instalado localmente.
+  provider = "postgresql"
+  // Le a URL de conexao do arquivo .env, na variavel DATABASE_URL.
+  url      = env("DATABASE_URL")
+}
+
+// Define a tabela/modelo User; o Prisma usa esse nome para criar prisma.user no codigo.
+model User {
+  // Campo id: chave primaria, numero inteiro, gerado automaticamente pelo banco.
+  id           Int      @id @default(autoincrement())
+  // Campo email: texto unico; referencia o login usado nas rotas /auth/register e /auth/login.
+  email        String   @unique
+  // Campo passwordHash: texto com a senha criptografada/hash, criado em AuthService.hashPassword.
+  passwordHash String
+  // Campo createdAt: data de criacao; o banco preenche automaticamente com now().
+  createdAt    DateTime @default(now())
+  // Campo updatedAt: data de atualizacao; o Prisma atualiza automaticamente quando o registro muda.
+  updatedAt    DateTime @updatedAt
+}
