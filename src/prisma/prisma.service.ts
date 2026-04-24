@@ -1,3 +1,4 @@
+// Este arquivo encapsula o PrismaClient dentro do Nest para facilitar a injecao no resto da API.
 // Importa o decorator Injectable do Nest; ele permite injetar essa classe em outros services.
 import { Injectable } from '@nestjs/common';
 // Importa o PrismaClient gerado por @prisma/client; ele referencia o schema em prisma/schema.prisma.

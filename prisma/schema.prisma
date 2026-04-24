@@ -1,3 +1,4 @@
+// Este arquivo define o schema do Prisma: conexao com o banco e tabelas usadas pela API.
 // Define o gerador do Prisma Client; ele cria o pacote usado em src/prisma/prisma.service.ts.
 generator client {
   // Usa o client JavaScript/TypeScript padrao do Prisma.
@@ -6,9 +7,9 @@ generator client {
 
 // Define a fonte de dados do Prisma; aqui fica o banco que a API usa.
 datasource db {
-  // Informa que o banco e PostgreSQL; referencia o Postgres instalado localmente.
+  // Informa que o banco e PostgreSQL; o projeto passa a usar a instalacao local do Windows.
   provider = "postgresql"
-  // Le a URL de conexao do arquivo .env, na variavel DATABASE_URL.
+  // Le a URL de conexao com o PostgreSQL local definida no .env.
   url      = env("DATABASE_URL")
 }
 
@@ -20,8 +21,35 @@ model User {
   email        String   @unique
   // Campo passwordHash: texto com a senha criptografada/hash, criado em AuthService.hashPassword.
   passwordHash String
+  // Lista de sessoes ativas/expiradas criadas para o usuario.
+  sessions     Session[]
   // Campo createdAt: data de criacao; o banco preenche automaticamente com now().
   createdAt    DateTime @default(now())
   // Campo updatedAt: data de atualizacao; o Prisma atualiza automaticamente quando o registro muda.
   updatedAt    DateTime @updatedAt
+}
+
+// Define a tabela/modelo Session; ela guarda os tokens emitidos para cada login.
+model Session {
+  // Campo id: chave primaria, numero inteiro, gerado automaticamente pelo banco.
+  id               Int      @id @default(autoincrement())
+  // Campo userId: referencia o usuario dono da sessao.
+  userId           Int
+  // Campo accessToken: token curto usado para autenticar rotas protegidas.
+  accessToken      String   @unique
+  // Campo refreshToken: token longo usado para renovar o access token.
+  refreshToken     String   @unique
+  // Campo expiresAt: data de expiracao do access token salvo nesta sessao.
+  expiresAt        DateTime
+  // Campo refreshExpiresAt: data de expiracao do refresh token salvo nesta sessao.
+  refreshExpiresAt DateTime
+  // Campo createdAt: data de criacao automatica da sessao.
+  createdAt        DateTime @default(now())
+  // Campo updatedAt: data de atualizacao automatica da sessao.
+  updatedAt        DateTime @updatedAt
+  // Relacao com User; ao apagar um usuario, apaga tambem as sessoes dele.
+  user             User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  // Index para consultas por usuario.
+  @@index([userId])
 }

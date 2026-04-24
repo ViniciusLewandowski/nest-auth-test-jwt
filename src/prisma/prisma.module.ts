@@ -1,3 +1,4 @@
+// Este arquivo cria o modulo Prisma; ele disponibiliza acesso ao banco para os outros modulos.
 // Importa o decorator Module do Nest; ele cria um modulo reutilizavel.
 import { Module } from '@nestjs/common';
 // Importa o PrismaService local; ele referencia o PrismaClient gerado pelo Prisma.

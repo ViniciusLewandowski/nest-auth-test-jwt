@@ -1,3 +1,4 @@
+// Este arquivo testa o AppController; ele garante que a rota /health retorna o status esperado.
 // Importa utilitarios de teste do Nest; eles criam modulos em memoria para testar.
 import { Test, TestingModule } from '@nestjs/testing';
 // Importa o controller que sera testado.
@@ -25,11 +26,11 @@ describe('AppController', () => {
   });
 
   // Agrupa os testes relacionados a rota raiz.
-  describe('root', () => {
-    // Define um teste que espera a mensagem Hello World.
-    it('should return "Hello World!"', () => {
+  describe('health', () => {
+    // Define um teste que espera o JSON simples da rota protegida.
+    it('should return the application health status', () => {
       // Chama o metodo diretamente e compara com o retorno esperado.
-      expect(appController.getHello()).toBe('Hello World!');
+      expect(appController.getHealth()).toEqual({ status: 'ok' });
     });
   });
 });

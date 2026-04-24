@@ -1,3 +1,4 @@
+// Este arquivo testa o AuthController; ele garante que o controller repassa os dados corretos para o service.
 // Importa utilitarios de teste do Nest para criar um modulo em memoria.
 import { Test, TestingModule } from '@nestjs/testing';
 // Importa o controller de autenticacao que sera testado.
@@ -15,6 +16,8 @@ describe('AuthController', () => {
     register: jest.Mock;
     // Mock da funcao login usada pelo controller.
     login: jest.Mock;
+    // Mock da funcao refresh usada pelo controller.
+    refresh: jest.Mock;
   };
 
   // Monta um novo modulo de teste antes de cada teste.
@@ -25,6 +28,8 @@ describe('AuthController', () => {
       register: jest.fn(),
       // Cria uma funcao falsa para login.
       login: jest.fn(),
+      // Cria uma funcao falsa para refresh.
+      refresh: jest.fn(),
     };
 
     // Cria um modulo Nest de teste contendo o controller e o mock do service.
@@ -84,5 +89,19 @@ describe('AuthController', () => {
 
     // Confirma que o controller chamou AuthService.login com email e senha.
     expect(service.login).toHaveBeenCalledWith('teste@email.com', '123456');
+  });
+
+  it('should forward refresh payload to the service', async () => {
+    // Configura o mock refresh para responder sucesso.
+    service.refresh.mockResolvedValue({ success: true });
+
+    // Chama o metodo refresh do controller como se fosse uma requisicao HTTP.
+    await controller.refresh({
+      // Refresh token de teste enviado no body.
+      refreshToken: 'refresh-token-teste',
+    });
+
+    // Confirma que o controller chamou AuthService.refresh com o token informado.
+    expect(service.refresh).toHaveBeenCalledWith('refresh-token-teste');
   });
 });

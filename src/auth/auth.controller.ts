@@ -1,3 +1,4 @@
+// Este arquivo define o controller de autenticacao; ele expoe register, login e refresh por HTTP.
 // Importa Body, Controller, HttpCode e Post do Nest; eles referenciam partes da camada HTTP.
 import { Body, Controller, HttpCode, Post } from '@nestjs/common';
 // Importa o AuthService; o controller usa ele para executar cadastro e login.
@@ -9,6 +10,12 @@ type AuthBody = {
   email: string;
   // Campo password recebido no JSON da requisicao.
   password: string;
+};
+
+// Define o formato esperado no body da rota de refresh token.
+type RefreshBody = {
+  // Campo refreshToken recebido no JSON da requisicao.
+  refreshToken: string;
 };
 
 // Define o prefixo das rotas deste controller; tudo aqui comeca com /auth.
@@ -38,5 +45,18 @@ export class AuthController {
     const { email, password } = body;
     // Chama a regra de login no AuthService e devolve a resposta para o cliente HTTP.
     return this.authService.login(email, password);
+  }
+
+  // Define que a rota de refresh tambem deve responder HTTP 200.
+  @HttpCode(200)
+  // Cria uma rota POST em /auth/refresh.
+  @Post('refresh')
+  // Metodo chamado quando chega uma requisicao POST /auth/refresh.
+  async refresh(@Body() body: RefreshBody) {
+    // Extrai o refreshToken do corpo JSON recebido do cliente.
+    const { refreshToken } = body;
+
+    // Chama a regra de refresh no service e devolve a resposta HTTP para o cliente.
+    return this.authService.refresh(refreshToken);
   }
 }

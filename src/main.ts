@@ -1,3 +1,4 @@
+// Este arquivo e o ponto de entrada da aplicacao; ele sobe o servidor HTTP do Nest.
 // Importa o NestFactory do pacote @nestjs/core; ele e a fabrica que cria a aplicacao Nest.
 import { NestFactory } from '@nestjs/core';
 // Importa o AppModule local; ele e o modulo raiz que referencia os outros modulos da API.
